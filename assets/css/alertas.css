@@ -1,0 +1,351 @@
+.alertas-contenedor {
+    padding: 20px;
+}
+
+.alertas-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.alertas-encabezado h1 {
+    margin: 0;
+    font-size: 25px;
+    color: #111827;
+}
+
+.alertas-encabezado p {
+    margin: 4px 0 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.btn-marcar-todas {
+    border: 1px solid #7A1FA2;
+    background: white;
+    color: #7A1FA2;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-marcar-todas:hover {
+    background: #7A1FA2;
+    color: white;
+}
+
+/* =========================================================
+   TARJETAS RESUMEN
+   ========================================================= */
+
+.alertas-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.alerta-resumen-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+}
+
+.resumen-superior {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.resumen-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.icono-total {
+    background: #f3e8f8;
+}
+
+.icono-alta {
+    background: #fee2e2;
+}
+
+.icono-media {
+    background: #fef3c7;
+}
+
+.resumen-numero {
+    margin-top: 10px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #111827;
+}
+
+.resumen-label {
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* =========================================================
+   FILTROS
+   ========================================================= */
+
+.alertas-filtros {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.filtro-alerta {
+    text-decoration: none;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    transition: 0.2s;
+}
+
+.filtro-alerta:hover {
+    border-color: #7A1FA2;
+    color: #7A1FA2;
+}
+
+.filtro-alerta.activo {
+    background: #7A1FA2;
+    border-color: #7A1FA2;
+    color: white;
+}
+
+/* =========================================================
+   LISTA DE ALERTAS
+   ========================================================= */
+
+.lista-alertas {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alerta-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: 0.2s;
+}
+
+.alerta-item:hover {
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.alerta-item.no-leida {
+    border-color: #d8b4e6;
+    background: #fdfaff;
+}
+
+.alerta-punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+
+.prioridad-alta .alerta-punto {
+    background: #dc2626;
+}
+
+.prioridad-media .alerta-punto {
+    background: #d99b18;
+}
+
+.prioridad-baja .alerta-punto {
+    background: #6b7280;
+}
+
+.alerta-contenido {
+    flex: 1;
+    min-width: 0;
+}
+
+.alerta-linea-superior {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.alerta-modulo {
+    background: #f3e8f8;
+    color: #5E1780;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.alerta-prioridad {
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.prioridad-alta .alerta-prioridad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.prioridad-media .alerta-prioridad {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.prioridad-baja .alerta-prioridad {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.alerta-titulo {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.alerta-mensaje {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #4b5563;
+    line-height: 1.45;
+}
+
+.alerta-fecha {
+    color: #9ca3af;
+    font-size: 10px;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.alerta-icono {
+    font-size: 19px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   ACCIONES DE LA ALERTA (Única declaración)
+   ========================================================= */
+
+.alerta-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto; 
+}
+
+/* Estilo del botón Eliminar */
+.btn-eliminar {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #fecaca;
+    transition: background 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background-color: #fecaca;
+    color: #991b1b;
+}
+
+/* Estilo del botón Ver */
+.btn-ver-alerta {
+    text-decoration: none;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-ver-alerta:hover {
+    border-color: #7A1FA2;
+    color: #7A1FA2;
+}
+
+/* =========================================================
+   SIN ALERTAS
+   ========================================================= */
+
+.sin-alertas {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.sin-alertas h3 {
+    margin: 0;
+    color: #374151;
+    font-size: 14px;
+}
+
+.sin-alertas p {
+    margin: 5px 0 0;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .alertas-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .alertas-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .alerta-item {
+        flex-wrap: wrap;
+    }
+
+    .alerta-fecha {
+        margin-left: 0;
+    }
+
+    .alerta-acciones {
+        width: 100%;
+        margin-left: 40px;
+    }
+}

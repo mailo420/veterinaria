@@ -1,0 +1,365 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display: flex;
+    background-color: #f4f6f9;
+}
+
+.sidebar{
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(
+        180deg,
+        #7A1FA2,
+        #5E1780
+    );
+    padding-top: 20px;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    width: 165px ;    /* Ajusta el ancho */
+    height: 165px ;   /* Ajusta el alto idéntico al ancho */
+    object-fit: cover ; /* IMPORTANTE: Recorta los bordes blancos sobrantes */
+    object-position: center;    /* Centra el logo dentro del círculo */
+    display: block;
+    margin: 10px auto 15px;     /* Centra el contenedor en el menú */
+    border-radius: 50% ; /* Convierte el contenedor en un círculo perfecto */
+}
+
+.sidebar h2{
+    color: white;
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+.sidebar a{
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover{
+    background: #1F4E79;
+}
+
+.contenido{
+    flex: 1;
+    padding: 30px;
+}
+
+.contenido h1{
+   color: #7A1FA2;
+    margin-bottom: 20px;
+}
+
+.contenido p{
+    color: #1F4E79;
+    font-size: 18px;
+}
+
+.tarjeta{
+    background-color: white;
+    border-left: 5px solid #6EA6B6;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+
+/* ===========================
+   CONSULTAS CLÍNICAS
+=========================== */
+
+.card-consulta{
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    max-width:1100px;
+    margin:auto;
+}
+
+.card-consulta h2{
+    color:#1F4E79;
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.seccion-formulario{
+    margin-bottom:30px;
+}
+
+.seccion-formulario h3{
+    color:#7A1FA2;
+    margin-bottom:15px;
+    border-bottom:2px solid #ececec;
+    padding-bottom:8px;
+}
+
+.grid-consulta{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+.campo label{
+    font-weight:600;
+    margin-bottom:8px;
+    color:#444;
+}
+
+.campo input,
+.campo textarea,
+.campo select{
+
+    width:100%;
+    padding:11px 14px;
+    border:1px solid #d9d9d9;
+    border-radius:10px;
+    font-size:15px;
+    transition:.3s;
+
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus{
+
+    outline:none;
+    border-color:#7A1FA2;
+    box-shadow:0 0 8px rgba(122,31,162,.15);
+
+}
+
+.campo textarea{
+
+    resize:vertical;
+    min-height:110px;
+
+}
+
+.campo-completo{
+
+    grid-column:1/3;
+
+}
+
+.botones-consulta{
+
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    margin-top:30px;
+
+}
+
+.btn-guardar{
+
+    background:#7A1FA2;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-guardar:hover{
+
+    background:#5E1780;
+
+}
+
+.btn-cancelar{
+
+    background:#6b7280;
+    color:white;
+    padding:12px 22px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.btn-cancelar:hover{
+
+    background:#4b5563;
+
+}
+
+
+/* ================================
+   ESTILOS ESPECÍFICOS DEL DASHBOARD
+================================ */
+
+.dashboard-header {
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    color: #1F4E79;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Tarjetas de Métricas */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.metric-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #FFFFFF;
+}
+
+.metric-icon.clients { background: #6A1B9A; }
+.metric-icon.pets { background: #1F4E79; }
+.metric-icon.appointments { background: #00838F; }
+.metric-icon.sales { background: #2E7D32; }
+
+.metric-info h3 {
+    font-size: 22px;
+    color: #333;
+    font-weight: 700;
+}
+
+.metric-info p {
+    font-size: 13px;
+    color: #777;
+}
+
+/* Grilla Inferior */
+.dashboard-lower-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-section {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-section h3 {
+    font-size: 18px;
+    color: #1F4E79;
+    margin-bottom: 15px;
+}
+
+/* Tabla del Dashboard */
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dashboard-table th {
+    background: #F8F9FA;
+    color: #555;
+    font-size: 13px;
+    padding: 12px;
+    font-weight: 600;
+}
+
+.dashboard-table td {
+    padding: 12px;
+    font-size: 14px;
+    color: #444;
+    border-bottom: 1px solid #EEE;
+}
+
+/* Badges de Estado */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-finalizado { background: #E8F5E9; color: #2E7D32; }
+.status-en { background: #E3F2FD; color: #1565C0; }
+.status-pendiente { background: #FFFDE7; color: #FBC02D; }
+
+/* Lista de Alertas */
+.alerts-list {
+    list-style: none;
+}
+
+.alerts-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEE;
+}
+
+.alerts-list li:last-child {
+    border-bottom: none;
+}
+
+.alert-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 5px;
+}
+
+.alert-dot.red { background: #D32F2F; }
+.alert-dot.yellow { background: #FBC02D; }
+
+.alerts-list strong {
+    font-size: 14px;
+    color: #333;
+    display: block;
+}
+
+.alerts-list p {
+    font-size: 12px;
+    color: #666;
+}
