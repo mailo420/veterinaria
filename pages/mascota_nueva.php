@@ -131,7 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="form-group">
                         <label>Especie</label>
-                        <select name="especie" required>
+                        <select name="especie" id="especie" required onchange="cambiarRazas()">
                             <option value="">Seleccione</option>
                             <option value="Perro">Perro</option>
                             <option value="Gato">Gato</option>
@@ -140,7 +140,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <div class="form-group">
                         <label>Raza</label>
-                        <input type="text" name="raza" placeholder="Ej. Labrador">
+                        <select id="select_raza" onchange="verificarOtraRaza()">
+                            <option value="">Seleccione primero la especie</option>
+                        </select>
+                        <input type="text" id="input_otra_raza" placeholder="Especifique la raza" style="display: none; margin-top: 8px;">
+                        <input type="hidden" name="raza" id="raza_final" required>
+
                     </div>
 
                     <div class="form-group">
@@ -190,7 +195,79 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </form>
     </div> <!-- contenido -->
 
-    
+
+
+    <script>
+        const razasPorEspecie = {
+            Perro: [
+                "Labrador Retriever", "Pastor Alemán", "Golden Retriever", "Bulldog Francés",
+                "Bulldog Inglés", "Beagle", "Poodle / Caniche", "Rottweiler", "Yorkshire Terrier",
+                "Boxer", "Husky Siberiano", "Dachshund (Salchicha)", "Gran Danés", "Doberman",
+                "Schnauzer", "Shih Tzu", "Pug", "Chihuahua", "Border Collie", "Pitbull","pinscher miniatura", 
+                "Cocker Spaniel", "Bichón Frisé", "Mastín Napolitano", "Akita Inu",
+                "Criollo / Mestizo"
+            ],
+            Gato: [
+                "Doméstico Común / Criollo", "Persa", "Siamés", "Maine Coon", "Bengalí",
+                "Ragdoll", "Sphynx (Esfinge)", "British Shorthair", "Azul Ruso", "Angora",
+                "Abisinio", "Birmano", "Scottish Fold", "Bombay"
+            ]
+        };
+
+        function cambiarRazas() {
+            const especie = document.getElementById("especie").value;
+            const selectRaza = document.getElementById("select_raza");
+            const inputOtra = document.getElementById("input_otra_raza");
+            const razaFinal = document.getElementById("raza_final");
+
+            // Limpiar opciones
+            selectRaza.innerHTML = '<option value="">Seleccione una raza</option>';
+            inputOtra.style.display = "none";
+            inputOtra.value = "";
+            razaFinal.value = "";
+
+            if (razasPorEspecie[especie]) {
+                // Agregar las razas según especie
+                razasPorEspecie[especie].forEach(raza => {
+                    const opt = document.createElement("option");
+                    opt.value = raza;
+                    opt.textContent = raza;
+                    selectRaza.appendChild(opt);
+                });
+
+                // Agregar la opción "Otro"
+                const optOtro = document.createElement("option");
+                optOtro.value = "Otro";
+                optOtro.textContent = "Otro / Otra raza...";
+                selectRaza.appendChild(optOtro);
+            } else {
+                selectRaza.innerHTML = '<option value="">Seleccione primero la especie</option>';
+            }
+        }
+
+        function verificarOtraRaza() {
+            const selectRaza = document.getElementById("select_raza");
+            const inputOtra = document.getElementById("input_otra_raza");
+            const razaFinal = document.getElementById("raza_final");
+
+            if (selectRaza.value === "Otro") {
+                inputOtra.style.display = "block";
+                inputOtra.required = true;
+                inputOtra.focus();
+                razaFinal.value = inputOtra.value.trim();
+            } else {
+                inputOtra.style.display = "none";
+                inputOtra.required = false;
+                inputOtra.value = "";
+                razaFinal.value = selectRaza.value;
+            }
+        }
+
+        // Actualizar el valor final si escribe en el campo "Otro"
+        document.getElementById("input_otra_raza").addEventListener("input", function() {
+            document.getElementById("raza_final").value = this.value.trim();
+        });
+    </script>
 </body>
 
 </html>

@@ -140,18 +140,21 @@ if (!$mascota) {
                         <label>Nombre de la mascota</label>
                         <input type="text" name="nombre" value="<?php echo $mascota["nombre"]; ?>" required>
                     </div>
-
                     <div class="form-group">
                         <label>Especie</label>
-                        <select name="especie">
+                        <select name="especie" id="especie" required onchange="cambiarRazas()">
                             <option value="Perro" <?php if ($mascota["especie"] == "Perro") echo "selected"; ?>>Perro</option>
                             <option value="Gato" <?php if ($mascota["especie"] == "Gato") echo "selected"; ?>>Gato</option>
                         </select>
-                    </div>
+                    </div> 
 
                     <div class="form-group">
                         <label>Raza</label>
-                        <input type="text" name="raza" value="<?php echo $mascota["raza"]; ?>">
+                        <select id="select_raza" onchange="verificarOtraRaza()">
+                            <option value="">Cargando razas...</option>
+                        </select>
+                        <input type="text" id="input_otra_raza" placeholder="Especifique la raza" style="display: none; margin-top: 8px;">
+                        <input type="hidden" name="raza" id="raza_final" value="<?php echo htmlspecialchars($mascota['raza'] ?? ''); ?>" required>
                     </div>
 
                     <div class="form-group">
@@ -176,7 +179,7 @@ if (!$mascota) {
                         <label>Peso</label>
                         <input type="number" step="0.01" name="peso" value="<?php echo $mascota["peso"]; ?>">
                     </div>
-                    
+
                     <div class="form-group">
                         <label>Estado</label>
                         <select name="estado">
@@ -213,7 +216,100 @@ if (!$mascota) {
 
     </div> <!-- contenido -->
 
+    <script>
+        const razasPorEspecie = {
+            Perro: [
+                "Labrador Retriever", "Pastor Alemán", "Golden Retriever", "Bulldog Francés",
+                "Bulldog Inglés", "Beagle", "Poodle / Caniche", "Rottweiler", "Yorkshire Terrier",
+                "Boxer", "Husky Siberiano", "Dachshund (Salchicha)", "Gran Danés", "Doberman",
+                "Schnauzer", "Shih Tzu", "Pug", "Chihuahua", "Border Collie", "Pitbull",
+                "Criollo / Mestizo"
+            ],
+            Gato: [
+                "Doméstico Común / Criollo", "Persa", "Siamés", "Maine Coon", "Bengalí",
+                "Ragdoll", "Sphynx (Esfinge)", "British Shorthair", "Azul Ruso", "Angora",
+                "Abisinio", "Birmano", "Scottish Fold", "Bombay"
+            ]
+        };
 
+        // Raza que viene guardada de la base de datos
+        const razaActual = "<?php echo addslashes($mascota['raza'] ?? ''); ?>";
+
+        function cambiarRazas(esCargaInicial = false) {
+            const especie = document.getElementById("especie").value;
+            const selectRaza = document.getElementById("select_raza");
+            const inputOtra = document.getElementById("input_otra_raza");
+            const razaFinal = document.getElementById("raza_final");
+
+            selectRaza.innerHTML = '<option value="">Seleccione una raza</option>';
+            inputOtra.style.display = "none";
+
+            if (!esCargaInicial) {
+                inputOtra.value = "";
+                razaFinal.value = "";
+            }
+
+            if (razasPorEspecie[especie]) {
+                let coincidePredefinida = false;
+
+                razasPorEspecie[especie].forEach(raza => {
+                    const opt = document.createElement("option");
+                    opt.value = raza;
+                    opt.textContent = raza;
+
+                    // Si coincide exactamente (o ignorando mayúsculas/minúsculas)
+                    if (esCargaInicial && razaActual && razaActual.toLowerCase() === raza.toLowerCase()) {
+                        opt.selected = true;
+                        coincidePredefinida = true;
+                        razaFinal.value = raza;
+                    }
+                    selectRaza.appendChild(opt);
+                });
+
+                // Opción "Otro"
+                const optOtro = document.createElement("option");
+                optOtro.value = "Otro";
+                optOtro.textContent = "Otro / Otra raza...";
+                selectRaza.appendChild(optOtro);
+
+                // Si es la carga inicial y la raza guardada no estaba en la lista predefinida
+                if (esCargaInicial && razaActual && !coincidePredefinida) {
+                    optOtro.selected = true;
+                    inputOtra.style.display = "block";
+                    inputOtra.value = razaActual;
+                    razaFinal.value = razaActual;
+                }
+            }
+        }
+
+        function verificarOtraRaza() {
+            const selectRaza = document.getElementById("select_raza");
+            const inputOtra = document.getElementById("input_otra_raza");
+            const razaFinal = document.getElementById("raza_final");
+
+            if (selectRaza.value === "Otro") {
+                inputOtra.style.display = "block";
+                inputOtra.required = true;
+                inputOtra.focus();
+                razaFinal.value = inputOtra.value.trim();
+            } else {
+                inputOtra.style.display = "none";
+                inputOtra.required = false;
+                inputOtra.value = "";
+                razaFinal.value = selectRaza.value;
+            }
+        }
+
+        // Sincronizar campo oculto al escribir en "Otro"
+        document.getElementById("input_otra_raza").addEventListener("input", function() {
+            document.getElementById("raza_final").value = this.value.trim();
+        });
+
+        // Inicializar al abrir la página con los datos de la BD
+        document.addEventListener("DOMContentLoaded", function() {
+            cambiarRazas(true);
+        });
+    </script>
 
 </body>
 

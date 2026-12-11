@@ -59,12 +59,22 @@ include("../includes/sidebar.php");
                             <td style="padding: 14px 16px; color: #444;"><?php echo htmlspecialchars($fila["raza"]); ?></td>
                             <td style="padding: 14px 16px; color: #444;"><?php echo htmlspecialchars($fila["propietario"]); ?></td>
                             <td style="padding: 14px 16px; text-align: center;">
-                                <a href="historia_ver.php?id=<?php echo $fila["id_mascota"]; ?>"
-                                    style="background-color: #7A1FA2; color: white; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; transition: background 0.2s;"
-                                    onmouseover="this.style.backgroundColor='#5E1780'"
-                                    onmouseout="this.style.backgroundColor='#7A1FA2'">
-                                    Ver Historia
-                                </a>
+                                <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                                    <a href="historia_ver.php?id=<?php echo $fila["id_mascota"]; ?>"
+                                        style="background-color: #7A1FA2; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; transition: background 0.2s;"
+                                        onmouseover="this.style.backgroundColor='#5E1780'"
+                                        onmouseout="this.style.backgroundColor='#7A1FA2'">
+                                        Ver Historia
+                                    </a>
+
+                                    <a href="historia_eliminar.php?id=<?php echo $fila["id_mascota"]; ?>"
+                                        onclick="return confirm('¿Estás seguro de que deseas eliminar toda la historia clínica de <?php echo htmlspecialchars(addslashes($fila['nombre'])); ?>? Esta acción no se puede deshacer.');"
+                                        style="background-color: #DC2626; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block; transition: background 0.2s;"
+                                        onmouseover="this.style.backgroundColor='#B91C1C'"
+                                        onmouseout="this.style.backgroundColor='#DC2626'">
+                                        Eliminar
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     <?php } ?>
@@ -79,4 +89,3 @@ include("../includes/sidebar.php");
     </div>
 
 </div>
-

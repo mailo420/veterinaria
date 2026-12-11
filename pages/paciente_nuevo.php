@@ -215,27 +215,22 @@ include("../includes/sidebar.php");
                     </div>
 
                     <div class="campo">
-
                         <label>Especie *</label>
-
-                        <select name="especie" required>
-
+                        <select name="especie" id="especie_hc" required onchange="cambiarRazasHC()">
                             <option value="">Seleccione</option>
-
                             <option value="Perro">Perro</option>
-
                             <option value="Gato">Gato</option>
-
                         </select>
-
                     </div>
 
                     <div class="campo">
-
                         <label>Raza</label>
+                        <select id="select_raza_hc" required onchange="verificarOtraRazaHC()">
+                            <option value="">Primero seleccione una especie</option>
+                        </select>
 
-                        <input type="text" name="raza">
-
+                        <input type="text" id="input_otra_raza_hc" placeholder="Especifique la raza" style="display: none; margin-top: 8px;">
+                        <input type="hidden" name="raza" id="raza_final_hc">
                     </div>
 
                     <div class="campo">
@@ -337,6 +332,71 @@ include("../includes/sidebar.php");
 
 </div>
 <script>
+    const razasPorEspecieHC = {
+        Perro: [
+            "Labrador Retriever", "Pastor Alemán", "Golden Retriever", "Bulldog Francés",
+            "Bulldog Inglés", "Beagle", "Poodle / Caniche", "Rottweiler", "Yorkshire Terrier",
+            "Boxer", "Husky Siberiano", "Dachshund (Salchicha)", "Gran Danés", "Doberman",
+            "Schnauzer", "Shih Tzu", "Pug", "Chihuahua", "Border Collie", "Pitbull",
+            "Criollo / Mestizo"
+        ],
+        Gato: [
+            "Doméstico Común / Criollo", "Persa", "Siamés", "Maine Coon", "Bengalí",
+            "Ragdoll", "Sphynx (Esfinge)", "British Shorthair", "Azul Ruso", "Angora",
+            "Abisinio", "Birmano", "Scottish Fold", "Bombay"
+        ]
+    };
+
+    function cambiarRazasHC() {
+        const especie = document.getElementById("especie_hc").value;
+        const selectRaza = document.getElementById("select_raza_hc");
+        const inputOtra = document.getElementById("input_otra_raza_hc");
+        const razaFinal = document.getElementById("raza_final_hc");
+
+        selectRaza.innerHTML = '<option value="">Seleccione una raza</option>';
+        inputOtra.style.display = "none";
+        inputOtra.required = false;
+        inputOtra.value = "";
+        razaFinal.value = "";
+
+        if (razasPorEspecieHC[especie]) {
+            razasPorEspecieHC[especie].forEach(raza => {
+                const opt = document.createElement("option");
+                opt.value = raza;
+                opt.textContent = raza;
+                selectRaza.appendChild(opt);
+            });
+
+            const optOtro = document.createElement("option");
+            optOtro.value = "Otro";
+            optOtro.textContent = "Otro / Otra raza...";
+            selectRaza.appendChild(optOtro);
+        }
+    }
+
+    function verificarOtraRazaHC() {
+        const selectRaza = document.getElementById("select_raza_hc");
+        const inputOtra = document.getElementById("input_otra_raza_hc");
+        const razaFinal = document.getElementById("raza_final_hc");
+
+        if (selectRaza.value === "Otro") {
+            inputOtra.style.display = "block";
+            inputOtra.required = true;
+            inputOtra.focus();
+            razaFinal.value = inputOtra.value.trim();
+        } else {
+            inputOtra.style.display = "none";
+            inputOtra.required = false;
+            inputOtra.value = "";
+            razaFinal.value = selectRaza.value;
+        }
+    }
+
+    document.getElementById("input_otra_raza_hc").addEventListener("input", function() {
+        document.getElementById("raza_final_hc").value = this.value.trim();
+    });
+
+
     document.getElementById("documento").addEventListener("blur", function() {
 
         let documento = this.value.trim();
@@ -371,7 +431,7 @@ include("../includes/sidebar.php");
                     nombre.value = "";
                     telefono.value = "";
                     correo.value = "";
-                    direccion.value = ""; 
+                    direccion.value = "";
 
                     nombre.readOnly = false;
                     telefono.readOnly = false;

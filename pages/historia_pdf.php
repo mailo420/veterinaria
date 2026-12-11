@@ -99,6 +99,12 @@ $stmt_l->bind_param("i", $id_mascota);
 $stmt_l->execute();
 
 $laboratorios = $stmt_l->get_result();
+//LABORATORIO
+$sql_rad = "SELECT fecha, zona_estudio, centro_imagen, archivo, hallazgos, veterinario 
+            FROM radiografias 
+            WHERE id_mascota = $id_mascota 
+            ORDER BY fecha DESC";
+$res_rad = $conn->query($sql_rad);
 
 // Bloque de estilos CSS
 $html = '<style>body{
@@ -613,6 +619,65 @@ if ($laboratorios->num_rows > 0) {
     </div>
     ';
 }
+
+
+// Sección de radiografías al HTML
+// Sección de radiografías al HTML
+$html .= '
+<div class="seccion">
+<div class="titulo-seccion">
+RADIOGRAFÍAS E IMAGENOLOGÍA
+</div>';
+
+if ($res_rad && $res_rad->num_rows > 0) {
+    $numero_rad = 1;
+    while ($rad = $res_rad->fetch_assoc()) {
+        $nombreArchivoRad = !empty($rad["archivo"]) ? basename($rad["archivo"]) : "No adjunto";
+
+        $html .= '
+        <div class="consulta">
+        <h3>Estudio #' . $numero_rad . '</h3>
+        <table class="tabla">
+
+            <tr>
+                <td class="etiqueta">Fecha</td>
+                <td>' . date("d/m/Y", strtotime($rad["fecha"])) . '</td>
+                <td class="etiqueta">Veterinario</td>
+                <td>' . htmlspecialchars($rad["veterinario"]) . '</td>
+            </tr>
+
+            <tr>
+                <td class="etiqueta">Zona / Estudio</td>
+                <td colspan="3">' . htmlspecialchars($rad["zona_estudio"]) . '</td>
+            </tr>
+
+            <tr>
+                <td class="etiqueta">Centro radiológico</td>
+                <td colspan="3">' . htmlspecialchars($rad["centro_imagen"]) . '</td>
+            </tr>
+
+            <tr>
+                <td class="etiqueta">Archivo adjunto</td>
+                <td colspan="3">' . $nombreArchivoRad . '</td>
+            </tr>
+
+            <tr>
+                <td class="etiqueta">Hallazgos</td>
+                <td colspan="3">' . nl2br(htmlspecialchars($rad["hallazgos"])) . '</td>
+            </tr>
+        </table>
+        </div>
+        ';
+        $numero_rad++;
+    }
+} else {
+    $html .= '
+    <div class="card">
+        No existen estudios radiográficos registrados.
+    </div>
+    ';
+}
+
 $html .= '
 </div>';
 

@@ -96,20 +96,19 @@ include("../includes/sidebar.php");
 <div class="contenido">
 
     <div class="encabezado">
-
         <div>
             <h1>Ventas</h1>
             <p>Historial de ventas registradas</p>
         </div>
 
-        <a
-            href="venta.php"
-            class="btn-nuevo">
-
-            + Nueva Venta
-
-        </a>
-
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="venta.php" class="btn-cancelar" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+                Volver
+            </a>
+            <a href="venta.php" class="btn-nuevo">
+                + Nueva Venta
+            </a>
+        </div>
     </div>
 
 
@@ -335,5 +334,3 @@ include("../includes/sidebar.php");
     </div>
 
 </div>
-
-

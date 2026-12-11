@@ -36,6 +36,9 @@ if ($resultado_mascota->num_rows == 0) {
 $mascota = $resultado_mascota->fetch_assoc();
 $stmt_mascota->close();
 
+
+
+
 $sql_consultas = "SELECT * FROM consultas WHERE id_mascota = ? ORDER BY fecha DESC, hora DESC";
 $stmt_consultas = $conn->prepare($sql_consultas);
 $stmt_consultas->bind_param("i", $id_mascota);
@@ -95,7 +98,13 @@ include("../includes/sidebar.php");
             <a href="laboratorio_ver.php?id=<?php echo $mascota["id_mascota"]; ?>" class="btn-nuevo">
                 Laboratorio
             </a>
+            <a href="radiografia_ver.php?id=<?php echo $id_mascota; ?>" class="btn-nuevo">
+                Radiografías
+            </a>
+
+
             <a href="historia_pdf.php?id=<?php echo $id_mascota; ?>"
+
                 class="btn-nuevo"
                 target="_blank">
                 Exportar PDF
@@ -137,7 +146,7 @@ include("../includes/sidebar.php");
                         <td><?php echo htmlspecialchars($consulta["temperatura"], ENT_QUOTES, 'UTF-8'); ?> °C</td>
                         <td><?php echo htmlspecialchars($consulta["veterinario"], ENT_QUOTES, 'UTF-8'); ?></td>
                         <td>
-                            <?php 
+                            <?php
                             if (!empty($consulta["precio"]) && $consulta["precio"] > 0) {
                                 echo "$" . number_format($consulta["precio"], 2);
                             } else {
