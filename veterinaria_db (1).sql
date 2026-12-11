@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 30-10-2026 a las 02:30:51
+-- Tiempo de generación: 11-12-2026 a las 02:47:06
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -52,13 +52,15 @@ INSERT INTO `alertas` (`id_alerta`, `modulo`, `tipo`, `prioridad`, `titulo`, `me
 (1, 'Consultas', 'Cita próxima', 'Media', 'Cita próxima', 'La próxima consulta de Max está programada para el 21/08/2026.', 5, NULL, 5, NULL, NULL, '2026-08-21 10:00:00', 1, '2026-08-18 16:40:48'),
 (2, 'SPA', 'SPA próximo', 'Media', 'Baño SPA próximo', 'El baño de SPA de Zeus (Propietario: Alejandro Duarte) está programado para el 22/08/2026 a las 09:00. Servicio: Baño Completo.', NULL, NULL, NULL, 14, NULL, '2026-08-22 09:00:00', 1, '2026-08-19 15:08:30'),
 (4, 'Vacunas', 'Vacuna próxima', 'Alta', 'Vacuna próxima', 'La vacuna de Micky (propietario: Vianey) está programada para el 22/08/2026.', 6, NULL, NULL, NULL, 6, '2026-08-22 10:00:00', 0, '2026-08-19 15:13:13'),
-(5, 'Inventario', 'Stock bajo', 'Alta', 'Stock bajo en inventario', 'El producto Pelota (ToyPet) - Circular tiene stock bajo. Unidades actuales: 3 (Stock mínimo requerido: 3).', NULL, 2, NULL, NULL, NULL, '2026-10-29 19:54:05', 0, '2026-08-19 16:20:39'),
+(5, 'Inventario', 'Stock bajo', 'Alta', 'Stock bajo en inventario', 'El producto Pelota (ToyPet) - Circular tiene stock bajo. Unidades actuales: 3 (Stock mínimo requerido: 3).', NULL, 2, NULL, NULL, NULL, '2026-12-10 19:35:43', 0, '2026-08-19 16:20:39'),
 (6, 'Historia Clínica', 'Cirugía próxima', 'Alta', 'Cirugía próxima', 'Cirugía programada (CASTRAR) para la mascota AZUL (Propietario: Vianey) el día 23/08/2026. Cirujano: ALEX.', 1, NULL, NULL, NULL, NULL, '2026-08-23 08:00:00', 0, '2026-08-19 16:28:23'),
 (7, 'Consultas', 'Cita próxima', 'Media', 'Cita próxima', 'La próxima consulta de shen está programada para el 21/08/2026.', 2, NULL, 6, NULL, NULL, '2026-08-21 10:00:00', 0, '2026-08-19 19:22:17'),
 (8, 'SPA', 'SPA próximo', 'Media', 'Baño SPA próximo', 'El baño de SPA de firulais (Propietario: juan perez) está programado para el 19/08/2026 a las 19:00. Servicio: Baño Completo.', 4, NULL, NULL, 15, NULL, '2026-08-19 19:00:00', 0, '2026-08-19 19:22:17'),
 (9, 'Historia Clínica', 'Cirugía próxima', 'Alta', 'Cirugía próxima', 'Cirugía programada (CASTRAR) para la mascota Micky T (Propietario: juan perez) el día 22/08/2026. Cirujano: Laura.', 3, NULL, NULL, NULL, NULL, '2026-08-22 08:00:00', 0, '2026-08-19 19:22:17'),
 (10, 'SPA', 'SPA próximo', 'Media', 'Baño SPA próximo', 'El baño de SPA de puchis (Propietario: freddy castellanos) está programado para el 05/09/2026 a las 14:00. Servicio: Baño Completo.', NULL, NULL, NULL, 16, NULL, '2026-09-05 14:00:00', 0, '2026-09-05 11:41:06'),
-(11, 'Inventario', 'Stock bajo', 'Alta', 'Stock bajo en inventario', 'El producto Gato ADULTO (Monello) - 9 tiene stock bajo. Unidades actuales: 4 (Stock mínimo requerido: 6).', NULL, 8, NULL, NULL, NULL, '2026-10-29 19:54:05', 0, '2026-10-29 19:52:14');
+(11, 'Inventario', 'Stock bajo', 'Alta', 'Stock bajo en inventario', 'El producto Gato adulto (Dog chow) - Sobre 9kg tiene stock bajo. Unidades actuales: 4 (Stock mínimo requerido: 6).', NULL, 8, NULL, NULL, NULL, '2026-12-10 19:35:43', 0, '2026-10-29 19:52:14'),
+(12, 'Consultas', 'Cita próxima', 'Media', 'Cita próxima', 'La próxima consulta de AZUL está programada para el 12/12/2026.', 1, NULL, 4, NULL, NULL, '2026-12-12 10:00:00', 0, '2026-12-10 19:35:19'),
+(13, 'Inventario', 'Stock bajo', 'Alta', 'Stock bajo en inventario', 'El producto Pelota pet (Monello) - Redonda tiene stock bajo. Unidades actuales: 4 (Stock mínimo requerido: 5).', NULL, 9, NULL, NULL, NULL, '2026-12-10 19:35:43', 0, '2026-12-10 19:35:19');
 
 -- --------------------------------------------------------
 
@@ -95,9 +97,11 @@ INSERT INTO `banos` (`id_bano`, `id_mascota`, `fecha`, `hora`, `servicio`, `prec
 (10, NULL, '2026-07-29', '09:00:00', 'Baño Completo', 40000.00, 'Bajarle pelo en las orejas', 'Finalizado', '2026-07-27 22:24:35', 'FLOR', 'maria Gomez', '313465784', 'Perro', 'COQUET'),
 (11, NULL, '2026-07-28', '16:00:00', 'Baño Completo', 58000.00, 'Bajar con maquina, la cero', 'Finalizado', '2026-07-27 23:08:55', 'PLUMA', 'luis giraldo', '3215423634', 'Gato', 'criollo'),
 (14, NULL, '2026-08-22', '09:00:00', 'Baño Completo', 40000.00, '', 'Pendiente', '2026-08-19 20:02:35', 'Zeus', 'Alejandro Duarte', '312535431', 'Perro', 'Criollo'),
-(15, 4, '2026-08-19', '19:00:00', 'Baño Completo', 45000.00, '', 'Pendiente', '2026-08-19 23:22:41', NULL, NULL, NULL, NULL, NULL),
+(15, 4, '2026-08-19', '19:00:00', 'Baño Completo', 45000.00, '', 'Finalizado', '2026-08-19 23:22:41', NULL, NULL, NULL, NULL, NULL),
 (16, NULL, '2026-09-05', '14:00:00', 'Baño Completo', 30000.00, 'Corte parejo-', 'Pendiente', '2026-09-05 16:14:43', 'puchis', 'freddy castellanos', '3124124321', 'Perro', 'pincher'),
-(17, NULL, '2026-10-30', '08:50:00', 'Baño Completo', 35000.00, '', 'Finalizado', '2026-10-30 00:37:32', 'LUCY', 'Sofia Torres', '31117482923', 'Perro', 'Criollo');
+(17, NULL, '2026-10-30', '08:50:00', 'Baño Completo', 35000.00, '', 'Finalizado', '2026-10-30 00:37:32', 'LUCY', 'Sofia Torres', '31117482923', 'Perro', 'Criollo'),
+(18, 1, '2026-11-02', '08:30:00', 'Baño Completo', 55000.00, '', 'Pendiente', '2026-10-30 04:07:53', NULL, NULL, NULL, NULL, NULL),
+(19, NULL, '2026-12-11', '09:00:00', 'Baño Básico', 45000.00, '', 'Finalizado', '2026-12-11 00:21:07', 'mario', 'Carlos Sanchez', '32144124124', 'Perro', 'Pug');
 
 -- --------------------------------------------------------
 
@@ -152,7 +156,9 @@ INSERT INTO `clientes` (`id_cliente`, `nombre`, `documento`, `telefono`, `correo
 (1, 'Vianey', '1117510129', '3118310625', 'vianeytrujillo@gmail.com', '', 'Activo', '2026-07-24 02:34:56'),
 (2, 'maria laura', '96043213', '3114932911', 'marai@gmail.com', 'Cra 6b # 5-10 el rosal', 'Activo', '2026-07-24 02:35:42'),
 (4, 'Camilo Delgado', '1214322132', '3216736290', 'ca@gmail.com', 'cra octava # 20-10 alpes', 'Inactivo', '2026-07-24 21:54:30'),
-(5, 'juan perez', '12345', '3154654542', 'juapis@gmail.com', 'octava 10 #13- 10 alpes', 'Activo', '2026-08-06 00:25:41');
+(5, 'juan perez', '12345', '3154654542', 'juapis@gmail.com', 'octava 10 #13- 10 alpes', 'Activo', '2026-08-06 00:25:41'),
+(6, 'Laura', '123214322', '32145532', 'laura@gmail.com', '', 'Activo', '2026-12-11 00:16:44'),
+(7, 'Miguel sanchez', '12872712', '32321', 'carlos@gmail.com', 'cra 8va', 'Activo', '2026-12-11 00:24:10');
 
 -- --------------------------------------------------------
 
@@ -186,7 +192,7 @@ CREATE TABLE `consultas` (
 INSERT INTO `consultas` (`id_consulta`, `id_mascota`, `fecha`, `hora`, `motivo`, `diagnostico`, `tratamiento`, `observaciones`, `peso`, `temperatura`, `frecuencia_cardiaca`, `frecuencia_respiratoria`, `proxima_cita`, `veterinario`, `precio`, `fecha_registro`) VALUES
 (1, 1, '2026-07-31', '08:50:00', 'DOLORSITO', 'MALITO DEL CORAZON ', 'TOMAR ACETAMINOFEN', 'BONITO', 4.00, 35.0, 50, 10, '2026-08-30', 'ALEX', NULL, '2026-07-31 01:29:15'),
 (3, 4, '2026-08-05', '19:00:00', 'molestias al respirar', 'Se diagnostica sellamiento de las vias areas por obesidad', 'Caminar más.', '', 17.00, 43.0, 60, 0, NULL, 'ALEX', NULL, '2026-08-06 00:27:44'),
-(4, 1, '2026-08-05', '10:00:00', 'Pelones en la cabeza', 'Hongo dermatofitosis, generado por posible contacto con otros felinos', 'Aplicar crema utópica  Restaderm Crema Dermatológica Mascotas 30g, cada dia hasta encontrar mejorar continuar aplicando por 2 semanas más. la zona debe estar previamente limpia para hacer la respectiva aplicación de la crema.', 'Se evidencia zonas calvas alrededor de la cabeza del felino', 5.00, 35.0, 60, 15, NULL, 'VALERIA', 30000.00, '2026-08-06 15:57:51'),
+(4, 1, '2026-08-05', '10:00:00', 'Pelones en la cabeza', 'Hongo dermatofitosis, generado por posible contacto con otros felinos', 'Aplicar crema utópica  Restaderm Crema Dermatológica Mascotas 30g, cada dia hasta encontrar mejorar continuar aplicando por 2 semanas más. la zona debe estar previamente limpia para hacer la respectiva aplicación de la crema.', 'Se evidencia zonas calvas alrededor de la cabeza del felino', 5.00, 35.0, 60, 15, '2026-12-12', 'VALERIA', 30000.00, '2026-08-06 15:57:51'),
 (5, 5, '2026-08-17', '11:00:00', 'Problemas respiratorios', 'Pulmonia', 'Terapia de conectar al aire cada 3 días.', 'Se observa que el canino cuenta con dificultad para respirar. posible tapamiento de vías aéreas', 12.00, 35.0, 60, 40, '2026-08-21', 'LAURA ROJAS', NULL, '2026-08-18 21:33:50'),
 (6, 2, '2026-08-19', '09:00:00', 'Herida', 'Herida de grado tipo 2, por pelea con otro canino\r\n', 'Limpieza constante con gazas\r\n', '', 12.00, 35.0, 0, 0, '2026-08-21', 'ALEX', NULL, '2026-08-19 23:34:40');
 
@@ -223,7 +229,8 @@ INSERT INTO `detalle_venta` (`id_detalle`, `id_venta`, `id_producto`, `cantidad`
 (12, 7, 2, 1, 5000.00, 5000.00),
 (13, 8, 6, 1, 18859.00, 18859.00),
 (14, 8, 4, 1, 9500.00, 9500.00),
-(15, 9, 8, 8, 3500.00, 28000.00);
+(15, 9, 8, 8, 3500.00, 28000.00),
+(16, 10, 9, 16, 7500.00, 120000.00);
 
 -- --------------------------------------------------------
 
@@ -278,7 +285,8 @@ INSERT INTO `inventario` (`id_producto`, `categoria`, `marca`, `nombre`, `presen
 (5, 'Medicamento', 'Novacan', 'Novacan adulto', '500 mg', 45000.00, 65000.00, 15, 3, '2026-08-16 01:15:33'),
 (6, 'Concentrado', 'Chunky', 'Chunky Adulto', '2 kg', 14000.00, 18859.00, 9, 3, '2026-08-16 01:25:30'),
 (7, 'Juguete', 'ToyPet', 'pollo de ule', 'juguete', 8500.00, 10000.00, 10, 4, '2026-09-05 16:28:14'),
-(8, 'Comida húmeda', 'Monello', 'Gato ADULTO', '9', 10000.00, 3500.00, 4, 6, '2026-10-30 00:47:13');
+(8, 'Comida húmeda', 'Dog chow', 'Gato adulto', 'Sobre 9kg', 10000.00, 3500.00, 4, 6, '2026-10-30 00:47:13'),
+(9, 'Juguete', 'Monello', 'Pelota pet', 'Redonda', 5000.00, 7500.00, 4, 5, '2026-12-11 00:30:34');
 
 -- --------------------------------------------------------
 
@@ -335,12 +343,14 @@ CREATE TABLE `mascotas` (
 --
 
 INSERT INTO `mascotas` (`id_mascota`, `id_cliente`, `nombre`, `especie`, `raza`, `sexo`, `color`, `fecha_nacimiento`, `peso`, `observaciones`, `estado`, `fecha_registro`) VALUES
-(1, 1, 'AZUL', 'Gato', 'Criollo', 'Hembra', 'Blanco, gris, amarillo', '2024-02-10', 6.00, 'Cuenta con herida en el pulpejo.', 'Crítico', '2026-07-24 17:31:17'),
+(1, 1, 'AZUL', 'Gato', 'Persa', 'Hembra', 'Blanco, gris, amarillo', '2024-02-10', 6.00, 'Cuenta con herida en el pulpejo.', 'Crítico', '2026-07-24 17:31:17'),
 (2, 2, 'shen', 'Perro', 'labrador', 'Macho', 'Blanco', '2023-12-15', 8.00, '', 'Saludable', '2026-07-24 17:33:11'),
 (3, 5, 'Micky T', 'Gato', 'Criollo', 'Macho', 'Blanco, gris, café', '2021-11-21', 6.00, '', 'En tratamiento', '2026-07-24 21:56:12'),
 (4, 5, 'firulais', 'Perro', 'golden', 'Macho', 'amarillo', '2023-04-02', 17.00, '', 'Saludable', '2026-08-06 00:25:41'),
 (5, 5, 'Max', 'Perro', 'Shipsu', 'Macho', '', NULL, NULL, '', 'Saludable', '2026-08-06 00:30:03'),
-(6, 1, 'Micky', 'Gato', 'Criollo', 'Macho', '', NULL, NULL, '', 'Saludable', '2026-08-06 00:31:30');
+(6, 1, 'Micky', 'Gato', 'Criollo', 'Macho', '', NULL, NULL, '', 'Saludable', '2026-08-06 00:31:30'),
+(8, 1, 'lucas', 'Perro', 'Doberman', 'Macho', 'negro', '2026-12-01', 1.50, '', 'Saludable', '2026-12-11 00:18:22'),
+(9, 7, 'mateo', 'Perro', 'Boxer', 'Macho', 'amarillo', '2026-12-01', 10.00, '', 'Saludable', '2026-12-11 00:24:10');
 
 -- --------------------------------------------------------
 
@@ -376,6 +386,32 @@ INSERT INTO `medicamentos` (`id_medicamento`, `id_mascota`, `nombre_medicamento`
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `radiografias`
+--
+
+CREATE TABLE `radiografias` (
+  `id_radiografia` int(11) NOT NULL,
+  `id_mascota` int(11) NOT NULL,
+  `fecha` date NOT NULL,
+  `zona_estudio` varchar(120) NOT NULL,
+  `centro_imagen` varchar(100) DEFAULT NULL,
+  `archivo` varchar(255) NOT NULL,
+  `hallazgos` text DEFAULT NULL,
+  `veterinario` varchar(100) DEFAULT NULL,
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `radiografias`
+--
+
+INSERT INTO `radiografias` (`id_radiografia`, `id_mascota`, `fecha`, `zona_estudio`, `centro_imagen`, `archivo`, `hallazgos`, `veterinario`, `fecha_registro`) VALUES
+(2, 1, '2026-11-15', 'Torax', 'Home vet', 'uploads/radiografias/RAD_20261115002033_1720.pdf', '', 'ALEX', '2026-11-14 23:20:33'),
+(3, 1, '2026-12-11', 'torax', 'Home vet', 'uploads/radiografias/RAD_20261211012726_8429.pdf', '', 'ALEX', '2026-12-11 00:27:26');
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `usuarios`
 --
 
@@ -396,8 +432,7 @@ CREATE TABLE `usuarios` (
 INSERT INTO `usuarios` (`id_usuario`, `nombre`, `usuario`, `password_hash`, `rol`, `estado`, `fecha_creacion`) VALUES
 (1, 'Administrador', 'admin', '$2y$10$x/3pz/H0XSRzdmSgPDg7ru1x67eFRSsy54uCxjbBtWE.kvnaG7eia', 'Administrador', 'Activo', '2026-07-24 00:38:46'),
 (3, 'laura', 'laura', '$2y$10$Yuc1ZAGdzmmKo66GjkRxjOoawszDKr4OwGhHfqLOwHVvIl.pXojP2', 'Jefe', 'Activo', '2026-07-24 01:30:40'),
-(11, 'ALEX GARCIA', 'ALEX VET', '$2y$10$z/AIb.LDsoWq.1NydRq6xuDxb2EaKhVlcBlOWmkX8aIZp7Hp1OZi.', 'Veterinario', 'Activo', '2026-08-19 22:07:53'),
-(12, 'DIOS', 'JESUS', '$2y$10$AEw2eyjXt33/BLYm1rDXMO2rYx5qLeC0eYRQVtYwDO7FqXyXzJu2O', 'Administrador', 'Activo', '2026-08-19 22:23:47');
+(14, 'alex', 'Alex10', '$2y$10$1.rwPP7MvrNxg17jyureZ.HB2FftlMYP0RlhK4T3mso1ob.dKzNM2', 'Administrador', 'Activo', '2026-12-11 00:15:34');
 
 -- --------------------------------------------------------
 
@@ -454,7 +489,8 @@ INSERT INTO `ventas` (`id_venta`, `fecha`, `total`, `descuento`, `metodo_pago`, 
 (6, '2026-08-11 22:52:58', 32500.00, 0.00, 'Bancolombia', 1),
 (7, '2026-08-11 23:16:26', 41200.00, 20.00, 'Transferencia', 1),
 (8, '2026-09-05 11:31:57', 25523.10, 10.00, 'Efectivo', 1),
-(9, '2026-10-29 19:49:02', 28000.00, 0.00, 'Efectivo', 1);
+(9, '2026-10-29 19:49:02', 28000.00, 0.00, 'Efectivo', 1),
+(10, '2026-12-10 19:31:52', 120000.00, 0.00, 'Bancolombia', 1);
 
 --
 -- Índices para tablas volcadas
@@ -538,6 +574,13 @@ ALTER TABLE `medicamentos`
   ADD KEY `id_mascota` (`id_mascota`);
 
 --
+-- Indices de la tabla `radiografias`
+--
+ALTER TABLE `radiografias`
+  ADD PRIMARY KEY (`id_radiografia`),
+  ADD KEY `id_mascota` (`id_mascota`);
+
+--
 -- Indices de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
@@ -566,13 +609,13 @@ ALTER TABLE `ventas`
 -- AUTO_INCREMENT de la tabla `alertas`
 --
 ALTER TABLE `alertas`
-  MODIFY `id_alerta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id_alerta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `banos`
 --
 ALTER TABLE `banos`
-  MODIFY `id_bano` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id_bano` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT de la tabla `cirugias`
@@ -584,7 +627,7 @@ ALTER TABLE `cirugias`
 -- AUTO_INCREMENT de la tabla `clientes`
 --
 ALTER TABLE `clientes`
-  MODIFY `id_cliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_cliente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `consultas`
@@ -596,7 +639,7 @@ ALTER TABLE `consultas`
 -- AUTO_INCREMENT de la tabla `detalle_venta`
 --
 ALTER TABLE `detalle_venta`
-  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT de la tabla `historia_clinica`
@@ -608,7 +651,7 @@ ALTER TABLE `historia_clinica`
 -- AUTO_INCREMENT de la tabla `inventario`
 --
 ALTER TABLE `inventario`
-  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_producto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `laboratorios`
@@ -620,7 +663,7 @@ ALTER TABLE `laboratorios`
 -- AUTO_INCREMENT de la tabla `mascotas`
 --
 ALTER TABLE `mascotas`
-  MODIFY `id_mascota` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_mascota` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `medicamentos`
@@ -629,10 +672,16 @@ ALTER TABLE `medicamentos`
   MODIFY `id_medicamento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT de la tabla `radiografias`
+--
+ALTER TABLE `radiografias`
+  MODIFY `id_radiografia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `vacunas`
@@ -644,7 +693,7 @@ ALTER TABLE `vacunas`
 -- AUTO_INCREMENT de la tabla `ventas`
 --
 ALTER TABLE `ventas`
-  MODIFY `id_venta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id_venta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Restricciones para tablas volcadas
@@ -699,6 +748,12 @@ ALTER TABLE `mascotas`
 --
 ALTER TABLE `medicamentos`
   ADD CONSTRAINT `medicamentos_ibfk_1` FOREIGN KEY (`id_mascota`) REFERENCES `mascotas` (`id_mascota`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `radiografias`
+--
+ALTER TABLE `radiografias`
+  ADD CONSTRAINT `radiografias_ibfk_1` FOREIGN KEY (`id_mascota`) REFERENCES `mascotas` (`id_mascota`) ON DELETE CASCADE;
 
 --
 -- Filtros para la tabla `vacunas`
